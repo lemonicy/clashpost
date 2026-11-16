@@ -13,10 +13,10 @@ import { generateToast } from "@/components/dialog/Toast.vue";
 import Download from "@/components/icon/link/Download.vue";
 
 const disableDownloading = false;
-const apkVersion = "18.647.5";
-const apkUploadDate = "2026-10-22";
-const apkFileSize = "901.2 MB";
-const apkFileName = "Clash_of_Clans_v18.647.5_wKgWDBrV9KOv3Qbn.apk";
+const apkVersion = "19.32.4";
+const apkUploadDate = "2026-11-16";
+const apkFileSize = "1.00 GB";
+const apkFileName = "Clash_of_Clans_v19.32.4_F5OVypoe4xmLk51i.apk";
 const systemRequirement = "Android 7.0+";
 
 function downloadCocApk() {
@@ -172,10 +172,10 @@ function downloadCocApk() {
 - [小米（线路二）](https://app.mi.com/details?id=com.supercell.clashofclans.mi)
 - [~~百度（线路一）~~](http://update.coc.gameark.cn/?channel=baidu)
 - [~~百度（线路二）~~](https://mobile.baidu.com/item?docid=5001672440)
-  - 进入之后请选择“普通下载”，否则会下载到百度手机助手。
   - 2025 年开始陆续有人反馈百度版无法再绑定，我们将其视为已失效。
-- [华为](https://appgallery.huawei.com/#/app/C10329573)
-  - 华为版比较特殊，在下载绑定工具之前请先下载 [华为应用市场](https://appgallery.huawei.com/#/app/C27162)、[华为移动服务 (HMS Core)](https://appgallery.huawei.com/#/app/C10132067) 和 [华为游戏中心](https://appgallery.huawei.com/#/app/C10059090)，否则会提示登录谷歌。
+- [~~华为~~](https://appgallery.huawei.com/#/app/C10329573)
+  - 根据网站维护人员的测试，在 2026 年 11 月之前，华为渠道就已下架安装包，无法再绑定。
+  - 如果你想玩华为渠道商的游戏，请先下载 [华为应用市场](https://appgallery.huawei.com/#/app/C27162)、[华为移动服务 (HMS Core)](https://appgallery.huawei.com/#/app/C10132067) 和 [华为游戏中心](https://appgallery.huawei.com/#/app/C10059090)，否则会提示登录谷歌。
 - [~~夜神~~](https://app.yeshen.com/games/single/9360)
   - 根据网站维护人员的测试，截至 2026 年 2 月，夜神应用中心已无法打开，夜神游戏中心搜不到正确的版本，因此我们认为该渠道的链接已失效。
 - [~~逍遥安卓~~](https://www.xyaz.cn/gc/apps-586-1.html)
@@ -183,7 +183,7 @@ function downloadCocApk() {
 - [~~一号玩家（原益玩版）~~](https://www.1gamer.cn/game-id-11162.html)
   - 根据网站维护人员的测试，在 2024 年 5 月之前，一号玩家渠道就已下架安装包，无法再绑定。
 - [联想（线路一）](http://update.coc.gameark.cn/?channel=lenovo)
-- [联想（线路二）](https://www.lenovomm.com/appdetail/com.supercell.clashofclans.lenovo/1224)
+- [~~联想（线路二）~~](https://www.lenovomm.com/appdetail/com.supercell.clashofclans.lenovo/1224)
 - [~~雷电~~](https://www.ldmnq.com/app/7361.html)
   - 根据用户反馈，截至 2025 年 5 月，雷电模拟器渠道已无法绑定。
 - [B 站（线路一）](http://update.coc.gameark.cn/?channel=bili)
