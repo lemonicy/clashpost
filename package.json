@@ -1,9 +1,9 @@
 {
   "devDependencies": {
-    "@types/node": "^26.6.6",
-    "cross-spawn": "^7.0.6",
+    "@types/node": "^26.6.11",
+    "cross-spawn": "^8.0.0",
     "markdown-it-mathjax3": "^4.3.2",
-    "p-map": "^7.1.1",
+    "p-map": "^7.1.2",
     "sass": "^1.108.2",
     "vitepress": "^2.0.0-alpha.21"
   },
