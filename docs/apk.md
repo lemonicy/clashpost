@@ -13,10 +13,10 @@ import { generateToast } from "@/components/dialog/Toast.vue";
 import Download from "@/components/icon/link/Download.vue";
 
 const disableDownloading = false;
-const apkVersion = "19.32.4";
-const apkUploadDate = "2026-11-16";
+const apkVersion = "19.32.18";
+const apkUploadDate = "2026-12-08";
 const apkFileSize = "1.00 GB";
-const apkFileName = "Clash_of_Clans_v19.32.4_F5OVypoe4xmLk51i.apk";
+const apkFileName = "Clash_of_Clans_v19.32.18_WeYrKc2VU2BGqLqO.apk";
 const systemRequirement = "Android 7.0+";
 
 function downloadCocApk() {
@@ -107,7 +107,7 @@ function downloadCocApk() {
 ### 下载前必读
 
 - 下方的网盘链接不包含 iOS 版本的私服，苹果用户请使用官网链接。
-- 原版（Original）的意思是兵种、建筑这些和原版游戏一样，原版游戏能造几个，这个版本也只能造几个，就是有无限宝石和无限资源罢了。魔改版（Ultimate）就是把什么皇室战争、海岛奇兵的兵种也给加进来了，一种兵能造 999 个的那种。
+- 原版（Original）的意思是兵种、建筑这些和原版游戏一样，原版游戏能造几个，这个版本也只能造几个，就是有无限宝石和无限资源罢了。终极版（Ultimate）就是把什么皇室战争、海岛奇兵的兵种也给加进来了，一种兵能造 999 个的那种。
 - 私服问题请进入官网查找联系方式。
 
 ### 下载地址
