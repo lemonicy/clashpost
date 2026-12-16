@@ -13,10 +13,10 @@ import { generateToast } from "@/components/dialog/Toast.vue";
 import Download from "@/components/icon/link/Download.vue";
 
 const disableDownloading = false;
-const apkVersion = "19.32.18";
-const apkUploadDate = "2026-12-08";
+const apkVersion = "19.32.21";
+const apkUploadDate = "2026-12-16";
 const apkFileSize = "1.00 GB";
-const apkFileName = "Clash_of_Clans_v19.32.18_WeYrKc2VU2BGqLqO.apk";
+const apkFileName = "Clash_of_Clans_v19.32.21_535tD77Jx9Lp8uZz.apk";
 const systemRequirement = "Android 7.0+";
 
 function downloadCocApk() {
