@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted, ref } from "vue";
 import { getFileExtension, replaceFileExtension, getConvertWebpInfo} from "@/assets/global/utils.js";
+import { ASSET_HOST } from "@cfg/mirror.config.mts";
 
 const props = defineProps({
     name: {
@@ -37,11 +38,11 @@ onMounted(() => {
     let imgOriginalLink;
 
     if (imgSrcOriginal === "") {
-        imgWebpLink = "https://static.clashpost.com/global/None.webp";
-        imgOriginalLink = "https://static.clashpost.com/global/None.png";
+        imgWebpLink = ASSET_HOST + "/global/None.webp";
+        imgOriginalLink = ASSET_HOST + "/global/None.png";
     } else {
         const folder = refDom.parentNode.getAttribute("data-folder");
-        const linkPrefix = "https://static.clashpost.com/upgrade/" + folder + "/";
+        const linkPrefix = ASSET_HOST + "/upgrade/" + folder + "/";
         const imgSrcWebp = replaceFileExtension(imgSrcOriginal, ".webp");
         imgWebpLink = linkPrefix + imgSrcWebp;
         imgOriginalLink = linkPrefix + imgSrcOriginal;
@@ -59,8 +60,8 @@ onMounted(() => {
 <template>
     <a class="cp-unit-card" :href="link" ref="unitLinkRef">
         <picture class="cp-unit-media">
-            <source srcset="https://static.clashpost.com/global/image-placeholder.svg" type="image/webp" v-if="hasAdditionalSource" />
-            <img :loading="loadingValue" src="https://static.clashpost.com/global/image-placeholder.svg" alt="" />
+            <source :srcset="ASSET_HOST + '/global/image-placeholder.svg'" type="image/webp" v-if="hasAdditionalSource" />
+            <img :loading="loadingValue" :src="ASSET_HOST + '/global/image-placeholder.svg'" alt="" />
         </picture>
         <div class="cp-unit-text">{{ name }}</div>
     </a>

@@ -5,6 +5,7 @@ import { hideOverlayOnly } from "@/components/dialog/Overlay.vue";
 import { hideSidebarLeft } from "@/composables/sidebar/SidebarLeft.vue";
 import { hideSidebarRight } from "@/composables/sidebar/SidebarRight.vue";
 import { generateToast } from "@/components/dialog/Toast.vue";
+import { CANONICAL_HOST } from "@cfg/mirror.config.mts";
 
 /*
  * 让表头保持冻结状态
@@ -95,9 +96,9 @@ export function changeHeader(robotsMetaValue, canonicalLink) {
         // 确定完整的规范链接
         let canonicalLinkFull;
         if (canonicalLink === "/") {
-            canonicalLinkFull = "https://clashpost.com";
+            canonicalLinkFull = CANONICAL_HOST;
         } else {
-            canonicalLinkFull = "https://clashpost.com" + canonicalLink;
+            canonicalLinkFull = CANONICAL_HOST + canonicalLink;
         }
         // 查找网页 head 中规范链接所在的 link
         let canonicalLinkHead = null;

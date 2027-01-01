@@ -11,6 +11,7 @@ robots: index, nofollow
 import { showDialog } from "@/components/dialog/Dialog.vue";
 import { generateToast } from "@/components/dialog/Toast.vue";
 import Download from "@/components/icon/link/Download.vue";
+import { ASSET_HOST } from "@cfg/mirror.config.mts";
 
 const disableDownloading = false;
 const apkVersion = "19.32.21";
@@ -20,7 +21,7 @@ const apkFileName = "Clash_of_Clans_v19.32.21_535tD77Jx9Lp8uZz.apk";
 const systemRequirement = "Android 7.0+";
 
 function downloadCocApk() {
-    window.location.href = "https://static.clashpost.com/download/" + encodeURI(apkFileName);
+    window.location.href = ASSET_HOST + "/download/" + encodeURI(apkFileName);
     generateToast("不出意外的话，安装包已开始下载，如果没反应，请重新点击按钮。", {
         position: "top",
         showDuration: 7500

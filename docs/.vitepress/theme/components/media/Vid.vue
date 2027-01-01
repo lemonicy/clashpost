@@ -1,5 +1,6 @@
 <script setup>
 import { isSupportWebp, replaceFileExtension} from "@/assets/global/utils.js";
+import { ASSET_HOST } from "@cfg/mirror.config.mts";
 
 const props = defineProps({
     lazyLoading: {
@@ -90,7 +91,7 @@ let srcOriginal;
 if (srcProp.startsWith("http://") || srcProp.startsWith("https://")) {
     srcOriginal = srcProp;
 } else {
-    srcOriginal = "https://static.clashpost.com" + srcProp;
+    srcOriginal = ASSET_HOST + srcProp;
 }
 
 // 视频封面
@@ -99,7 +100,7 @@ let posterOriginal;
 if (posterProp.startsWith("http://") || posterProp.startsWith("https://")) {
     posterOriginal = posterProp;
 } else {
-    posterOriginal = "https://static.clashpost.com" + posterProp;
+    posterOriginal = ASSET_HOST + posterProp;
 }
 if (isSupportWebp) {
     posterOriginal = replaceFileExtension(posterOriginal, ".webp");

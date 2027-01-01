@@ -1,5 +1,6 @@
 <script setup>
 import { getFileExtension, replaceFileExtension, getConvertWebpInfo} from "@/assets/global/utils.js";
+import { ASSET_HOST } from "@cfg/mirror.config.mts";
 
 const props = defineProps({
     folder: {
@@ -24,7 +25,7 @@ const props = defineProps({
     }
 });
 
-const linkPrefix = "https://static.clashpost.com/upgrade/" + props.folder + "/";
+const linkPrefix = ASSET_HOST + "/upgrade/" + props.folder + "/";
 const imgSrcOriginal = props.imgSrc;
 const imgExtension = getFileExtension(imgSrcOriginal);
 const hasAdditionalSource = getConvertWebpInfo(imgExtension);

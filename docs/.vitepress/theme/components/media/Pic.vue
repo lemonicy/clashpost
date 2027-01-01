@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from "vue";
 import { getFileExtension, replaceFileExtension, getConvertWebpInfo} from "@/assets/global/utils.js";
+import { ASSET_HOST } from "@cfg/mirror.config.mts";
 
 const props = defineProps({
     lazyLoading: {
@@ -86,7 +87,7 @@ const imgSrcOriginal = computed(() => {
     if (srcProp.startsWith("http://") || srcProp.startsWith("https://")) {
         return srcProp;
     }
-    return "https://static.clashpost.com" + srcProp;
+    return ASSET_HOST + srcProp;
 });
 
 // 如果调用时明确说明不转化，则不进行其他判断

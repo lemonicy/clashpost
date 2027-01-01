@@ -1,5 +1,8 @@
 import { defineConfig, HeadConfig } from "vitepress";
-import { resolve } from 'node:path'
+import { resolve, join } from 'node:path'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { ASSET_HOST, CANONICAL_HOST, CANONICAL_TOKEN } from "./mirror.config.mts";
+import { assetHostPlugin } from "./markdown.mts";
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
@@ -10,11 +13,11 @@ export default defineConfig({
     ignoreDeadLinks: true,
     head: [
         ["meta", { name: "format-detection", content: "telephone=no"}],
-        ["link", { rel: "icon", href: "https://static.clashpost.com/favicon.ico" }],
-        ["link", { rel: "icon", href: "https://static.clashpost.com/favicon.svg", type: "image/svg+xml" }],
-        ["link", { rel: "apple-touch-icon", href: "https://static.clashpost.com/apple-touch-icon.png"}],
-        ["link", { rel: "manifest", href: "https://static.clashpost.com/manifest.webmanifest"}],
-        ['script', { defer: "", src: "https://static.clashpost.com/global/very-old-browser-check-v11.min.js"}],
+        ["link", { rel: "icon", href: `${ASSET_HOST}/favicon.ico` }],
+        ["link", { rel: "icon", href: `${ASSET_HOST}/favicon.svg`, type: "image/svg+xml" }],
+        ["link", { rel: "apple-touch-icon", href: `${ASSET_HOST}/apple-touch-icon.png`}],
+        ["link", { rel: "manifest", href: `${ASSET_HOST}/manifest.webmanifest`}],
+        ['script', { defer: "", src: `${ASSET_HOST}/global/very-old-browser-check-v11.min.js`}],
     ],
     transformHead: ({ pageData }) => {
         const head: HeadConfig[] = [];
@@ -23,9 +26,9 @@ export default defineConfig({
         }
         const canonical = pageData.frontmatter.canonical;
         if (canonical === "/") {
-            head.push(["link", { rel: "canonical", content: "https://clashpost.com" }]);
+            head.push(["link", { rel: "canonical", content: CANONICAL_HOST }]);
         } else {
-            head.push(["link", { rel: "canonical", content: "https://clashpost.com" + canonical }]);
+            head.push(["link", { rel: "canonical", content: CANONICAL_HOST + canonical }]);
         }
         return head;
     },
@@ -37,10 +40,13 @@ export default defineConfig({
         externalLinks: {
             target: "_blank",
             rel: "noopener noreferrer"
+        },
+        config: (md) => {
+            md.use(assetHostPlugin);
         }
     },
     sitemap: {
-        hostname: "https://clashpost.com",
+        hostname: CANONICAL_HOST,
         transformItems: (items) => {
             const excludedUrls = [
                 "/faq",
@@ -57,6 +63,16 @@ export default defineConfig({
             return filteredItems;
         }
     },
+    // robots.txt 是静态文件，构建时把其中的 @canonical 占位符替换为 CANONICAL_HOST
+    buildEnd: (siteConfig) => {
+        const robotsFile = join(siteConfig.outDir, "robots.txt");
+        if (existsSync(robotsFile)) {
+            const content = readFileSync(robotsFile, "utf-8");
+            if (content.includes(CANONICAL_TOKEN)) {
+                writeFileSync(robotsFile, content.replaceAll(CANONICAL_TOKEN, CANONICAL_HOST), "utf-8");
+            }
+        }
+    },
     vite: {
         build: {
             target: ["es2020", "chrome71", "edge79", "firefox75", "safari13"]
@@ -64,7 +80,8 @@ export default defineConfig({
         resolve: {
             alias: {
                 "@": resolve(import.meta.dirname, "./theme"),
-                "#": resolve(import.meta.dirname, "../..")
+                "#": resolve(import.meta.dirname, "../.."),
+                "@cfg": resolve(import.meta.dirname, ".")
             }
         }
     }

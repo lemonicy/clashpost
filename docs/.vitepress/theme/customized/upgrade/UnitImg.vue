@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted, ref } from "vue";
 import { getFileExtension, replaceFileExtension, getConvertWebpInfo} from "@/assets/global/utils.js";
+import { ASSET_HOST } from "@cfg/mirror.config.mts";
 
 const props = defineProps({
     imgTitle: {
@@ -26,7 +27,7 @@ onMounted(() => {
     // 确定图片链接
     const refDom = imgItemRef.value;
     const folder = refDom.parentNode.getAttribute("data-folder");
-    const linkPrefix = "https://static.clashpost.com/upgrade/" + folder + "/";
+    const linkPrefix = ASSET_HOST + "/upgrade/" + folder + "/";
     
     const imgSrcWebp = replaceFileExtension(imgSrcOriginal, ".webp");
     const imgLinkOriginal = linkPrefix + imgSrcOriginal;

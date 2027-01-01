@@ -1,6 +1,7 @@
 import { getISOTimeStr } from "@/assets/global/datetime.js";
 import { authors } from "@/assets/posts/author.js";
 import { data as postsInfoArr } from "@/assets/posts/posts.data.mjs";
+import { ASSET_HOST } from "@cfg/mirror.config.mts";
 
 /**
  * 使用动态导入功能获取完整文章列表
@@ -172,14 +173,14 @@ export function getAuthorInfo(authorId) {
     const avatarMd = authorRawData.avatarMd;
     let avatarUrlSm, avatarUrlMd;
     if (avatarSm && avatarSm !== "") {
-        avatarUrlSm = "https://static.clashpost.com/p/author/" + authorId + "/" + avatarSm;
+        avatarUrlSm = ASSET_HOST + "/p/author/" + authorId + "/" + avatarSm;
     } else {
-        avatarUrlSm = "https://static.clashpost.com/p/author/default.png";
+        avatarUrlSm = ASSET_HOST + "/p/author/default.png";
     }
     if (avatarMd && avatarMd !== "") {
-        avatarUrlMd = "https://static.clashpost.com/p/author/" + authorId + "/" + avatarSm;
+        avatarUrlMd = ASSET_HOST + "/p/author/" + authorId + "/" + avatarSm;
     } else {
-        avatarUrlMd = "https://static.clashpost.com/p/author/default.png";
+        avatarUrlMd = ASSET_HOST + "/p/author/default.png";
     }
 
     // 作者的其他信息

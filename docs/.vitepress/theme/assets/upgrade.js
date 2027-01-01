@@ -1,5 +1,6 @@
 import { inBrowser } from "vitepress";
 import { isNumber, convertTime, convertNum, getCookie } from "@/assets/global/utils.js";
+import { ASSET_HOST } from "@cfg/mirror.config.mts";
 
 /**
  * 给定训练时间和折扣，返回指定折扣下的训练时间
@@ -274,8 +275,8 @@ export function getGoldPassValueArr(numType, timeValue, costValue) {
  * 给定资源类型，获取资源的链接和图片 alt 值
  */
 export function getResourceInfo(type) {
-    let imgSrc = "https://static.clashpost.com/resources/";
-    let imgSrcWithoutExtension = "https://static.clashpost.com/resources/";
+    let imgSrc = ASSET_HOST + "/resources/";
+    let imgSrcWithoutExtension = ASSET_HOST + "/resources/";
     switch (type) {
         case "Gold":
         case "Elixir":
